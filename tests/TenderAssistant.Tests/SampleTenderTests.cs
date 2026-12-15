@@ -93,6 +93,46 @@ public class SampleTenderTests
         Assert.DoesNotContain(results, c => c.Status is CheckStatus.Mismatch or CheckStatus.Missing);
     }
 
+    /// <summary>Every sample pair in the folder (NIT.docx + NIT_BOQ.xlsx/.xls), including ones added later.</summary>
+    public static IEnumerable<object[]> AllSamples()
+    {
+        var dir = SampleDir();
+        if (dir is null) yield break;
+        foreach (var docx in Directory.GetFiles(dir, "*.docx").OrderBy(f => f))
+        {
+            var stem = Path.GetFileNameWithoutExtension(docx);
+            var boq = Directory.GetFiles(dir, stem + "_BOQ.xls*").FirstOrDefault();
+            if (boq != null) yield return new object[] { stem };
+        }
+    }
+
+    /// <summary>
+    /// Each sample was approved by the user before it was added, so the app must read it
+    /// and find no mismatch. G.O. is taken from the document: minimum quantities present = G.O.94.
+    /// </summary>
+    [Theory]
+    [MemberData(nameof(AllSamples))]
+    public void EveryApprovedSamplePassesDocumentCheck(string stem)
+    {
+        var dir = SampleDir()!;
+        var boq = BoqReader.Read(Directory.GetFiles(dir, stem + "_BOQ.xls*").First());
+        var doc = TenderDocReader.Read(Path.Combine(dir, stem + ".docx"));
+        var go = doc.HasMinQuantityCondition ? GoType.GO94 : GoType.GO66;
+        var minQty = go == GoType.GO94
+            ? MinQuantityProposer.Propose(boq, R, doc.ConcreteGradeAsked is { } g ? int.Parse(g) : null) : null;
+        var input = new UserInputs
+        {
+            Go = go,
+            BidStart = (doc.TsDate ?? doc.NitDate ?? DateTime.Today).AddDays(1).AddHours(10),
+            BidClosing = (doc.TsDate ?? doc.NitDate ?? DateTime.Today).AddDays(8).AddHours(15),
+            AsReferenceNumber = "TEST",
+        };
+        var results = DocumentCheck.Run(doc, boq, input, R, minQty);
+        _out.WriteLine($"{stem}: {go}, {boq.Items.Count} items, ECV {boq.Ecv:N0}");
+        foreach (var c in results) _out.WriteLine($"{c.Status,-9} {c.Item} | expected {c.Expected} | document {c.InDocument} {c.Note}");
+        Assert.DoesNotContain(results, c => c.Status is CheckStatus.Mismatch or CheckStatus.Missing);
+    }
+
     [Theory]
     [InlineData("189", new[] { 4, 30, 41, 44, 62, 70, 72, 76 })]
     public void UploadCopyCleansPortalCharacters(string nit, int[] rowsWithQuotes)
