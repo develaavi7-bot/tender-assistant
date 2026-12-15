@@ -18,6 +18,8 @@ Every line below was stated or confirmed by the user (SE, Uppal Zone, MMC) while
 - After the Approve Tender page, do not wait there: click the footer Dashboard so the tender stays in "Tenders Under Creation" on the SE's ID. Publishing is only by the user or his senior officers.
 - The user may give a whole notice (e.g. 10 works) and leave the room while all are created and left unpublished; he wants an alert whenever the document-upload box needs him.
 - Batch of tenders (16 Dec 2026): fill every module of every tender EXCEPT the tender-document upload and the approval, leaving all of them in Tenders Under Creation; the user then opens each tender himself, uploads its document and approves it. Only for batches – a single tender is done in full up to (not including) approval.
+- Single tender (16 Dec 2026): beep at the tender-document upload stage, which is the last stage before approval; the user uploads the document and then approves the tender himself.
+- Logout (16 Dec 2026): in any mode, single or batch, a beep whenever the portal logs out.
 - Agreed alert: 3 beeps on the PC just before clicking Attach Documents. (In the Chrome-based workflow the beeps play in the portal tab and are heard only when that tab is in front.)
 - Building Materials certification: the assistant may tick the certification checkbox and continue without stopping.
 - The portal logs out after about 10 minutes idle: the user logs in only when everything is checked and ready.
