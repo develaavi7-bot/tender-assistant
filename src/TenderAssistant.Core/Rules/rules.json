@@ -1,0 +1,130 @@
+{
+  "version": "2026-12-15",
+  "source": "Tender_Upload_Runbook.md (15 Dec 2026) and user rules saved in the Claude Project 'Automatic Tender upload'",
+
+  "classTables": {
+    "GO66": {
+      "portalText": "G.O.Ms.No.66 I&CAD(Reforms) dt.20.4.2015",
+      "bands": [
+        { "upToRupees": 5000000, "class": "V and above" },
+        { "upToRupees": 10000000, "class": "IV and above" },
+        { "upToRupees": 40000000, "class": "III and above" },
+        { "upToRupees": 100000000, "class": "II and above" },
+        { "upToRupees": 300000000, "class": "I and above" },
+        { "upToRupees": null, "class": "Special Class" }
+      ]
+    },
+    "GO94": {
+      "portalText": "G.O.Ms.No.94 I&CAD(PW-COD) dt.01.07.2003",
+      "bands": [
+        { "upToRupees": 1000000, "class": "V and above" },
+        { "upToRupees": 5000000, "class": "IV and above" },
+        { "upToRupees": 10000000, "class": "III and above" },
+        { "upToRupees": 20000000, "class": "II and above" },
+        { "upToRupees": 100000000, "class": "I and above" },
+        { "upToRupees": null, "class": "Special Class" }
+      ]
+    }
+  },
+
+  "emd": {
+    "percent": 1.0,
+    "exemptionKeyword": "reserved",
+    "exemptionMaxEcvRupees": 10000000,
+    "payableTo": "Commissioner MMC"
+  },
+
+  "formulas": {
+    "solvencyMonths": 3,
+    "similarWorksFactor": 0.5,
+    "minQuantityFactor": 0.5,
+    "minQuantityThresholdPercentOfEcv": 10.0
+  },
+
+  "geography": {
+    "state": "TELANGANA",
+    "district": "MEDCHAL-MALKAJGIRI",
+    "mandalDropdown": [ "Alwal", "Bachupally", "Balanagar", "Dundigal Gandimaisamma", "Ghatkesar", "Kapra", "Keesara", "Kukatpally", "Malkajgiri", "Medchal", "Medipally", "Qutballapur", "Shamirpet", "Uppal" ],
+    "defaultMandal": "Uppal",
+    "assemblyUppalCircles": [ "Kapra", "Nacharam", "Boduppal", "Ghatkesar", "Uppal" ],
+    "assembly": "Uppal",
+    "parliamentOthers": "Malkajgiri"
+  },
+
+  "subWorkRules": [
+    { "any": [ "bitumen", "recarpet", "BT road", "B.T" ], "value": "BT road" },
+    { "any": [ "CC road", "C.C road", "C.C. road" ], "value": "CC road" },
+    { "any": [ "box drain" ], "value": "Box drain" },
+    { "any": [ "UGD", "underground drain", "sewer" ], "value": "UGD" },
+    { "any": [ "SWD", "storm water" ], "value": "SWD line" },
+    { "any": [ "gym", "play equipment" ], "value": "Civil works/ Parks/ Gym equipments" },
+    { "any": [ "park" ], "value": "Civil works/ Parks" },
+    { "any": [ "community hall", "building", "bhavan" ], "value": "Building works" }
+  ],
+  "subWorkDefault": "Civil works",
+
+  "nameOfProjectGO94Rules": [
+    { "any": [ "sports" ], "value": "Sports infrastructure/Civil works" },
+    { "any": [ "box drain" ], "value": "Box Drain" },
+    { "any": [ "community hall", "building", "graveyard", "bhavan" ], "value": "Community Halls/Buildings/Graveyards/Civil works" },
+    { "any": [ "compound wall" ], "value": "Compound wall/civil works" },
+    { "any": [ "bitumen", "recarpet", "BT road", "B.T" ], "value": "BT roads" }
+  ],
+  "nameOfProjectGO66": "Civil works",
+  "nameOfProjectDefault": "Civil works",
+
+  "minQuantityGroups": [
+    {
+      "name": "Concrete",
+      "portalItemName": "RCC /VRCC/RMC M{grade} & above",
+      "anyWords": [ "rcc", "vrcc", "rmc", "ready mix", "design mix", "concrete" ],
+      "excludeWords": [ "pre-cast", "precast", "kerb", "block", "1:5:10", "1:4:8", "1:3:6", "lean" ],
+      "units": [ "cum", "sqm" ],
+      "usesGrade": true,
+      "defaultMinGrade": 20,
+      "sqmToCumByThickness": true
+    },
+    {
+      "name": "HYSD steel",
+      "portalItemName": "HYSD Steel bar reinforcement",
+      "anyWords": [ "hysd", "tmt", "bar reinforcement" ],
+      "excludeWords": [],
+      "units": [ "kg", "kgs", "mt", "tonne", "quintal" ]
+    },
+    {
+      "name": "Mild steel",
+      "portalItemName": "Mild steel / structural steel",
+      "anyWords": [ "mild steel", "structural steel", "flats, angles" ],
+      "excludeWords": [ "door", "frame", "shutter", "post", "pole", "wpc", "hysd", "reinforcement" ],
+      "units": [ "kg", "kgs", "mt", "tonne", "quintal" ]
+    }
+  ],
+
+  "unitSynonyms": {
+    "cum": [ "cum", "cu.m", "cu m", "m3", "cubic metre" ],
+    "sqm": [ "sqm", "sq.m", "sq m", "m2" ],
+    "sqft": [ "sqft", "sft", "sq.ft", "sq ft" ],
+    "kg": [ "kg", "kgs", "kg." ],
+    "rmt": [ "rmt", "rm", "r.m", "mtr", "metre", "meter" ],
+    "nos": [ "nos", "no", "no.", "each", "number", "nos." ],
+    "ltr": [ "ltr", "litre", "liter", "lit" ]
+  },
+
+  "portalTextReplacementsNote": "Quotes are handled in code first: after a digit, '' or \" = inch and ' = ft (7'1'' -> 7 ft 1 inch, 4\" x 4\" -> 4 inch x 4 inch); any other quote mark is removed (‘D’ quality -> D quality).",
+  "portalTextReplacements": [
+    { "find": ">=", "replace": " not less than " },
+    { "find": "<=", "replace": " not more than " },
+    { "find": "≥", "replace": " not less than " },
+    { "find": "≤", "replace": " not more than " },
+    { "find": "<", "replace": " less than " },
+    { "find": ">", "replace": " more than " },
+    { "find": "–", "replace": "-" },
+    { "find": "—", "replace": "-" }
+  ],
+
+  "limits": {
+    "vendorDocumentRowMaxChars": 400,
+    "eligibilityGoTextMaxChars": 40,
+    "uploadFileNameMaxChars": 70
+  }
+}
