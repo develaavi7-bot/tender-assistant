@@ -57,7 +57,7 @@ Left column: steps with status ticks – 1 Files, 2 Review, 3 Check, 4 Portal, 5
 
 Also: History (all tenders, status, open folder); Settings (office values from rules.json shown read-only with an "Edit rules file" button, tender folder location, backup/restore); Knowledge (opens this `knowledge` folder).
 
-Beeps (user decisions 16 Dec 2026): (a) single tender – 3 beeps when the app reaches Upload Tender Documents, the last stage before approval; the user then uploads the document and approves himself; (b) any mode – 3 beeps whenever the portal logs out; (c) any pop-up only the user can answer.
+Beeps (user decisions 16 Dec 2026): (a) single tender – 3 beeps when the app reaches Upload Tender Documents, the last stage before approval; the user then uploads the document and approves himself; (b) any mode – 6 beeps whenever the portal logs out (different from the 3-beep document signal); (c) any pop-up only the user can answer.
 
 Multi-work notices (BATCH MODE): the Files screen accepts several document+BOQ pairs; checks run for all first (one summary table); then the portal steps run one tender after another, filling every module EXCEPT Upload Tender Documents, with no Save and Continue / approval and no document-stage beep, returning to the footer Dashboard each time. Every tender is left in Tenders Under Creation; the Done screen lists Tender ID / NIT / name of work / ECV with "document upload and approval – by you". The user then uploads each document and approves each tender himself. Batch mode applies ONLY to a batch.
 
@@ -79,7 +79,7 @@ Exact order and values: `Tender_Upload_Runbook.md` section 3 and 4. Summary:
 12. Single tender: open Upload Tender Documents, beep 3 times and show "Your turn: upload the tender document, then approve". The app does NOT upload the document and never approves – the user does both. Batch: no beep; go to the footer Dashboard and start the next tender.
 13. Report Tender ID (single) or the batch list with "document upload and approval – by you".
 
-Logout (any mode, user decision 16 Dec 2026): beep 3 times at once, tell the user, wait for re-login, reopen the tender from Tenders Under Creation (edit icon → Skip Copy), re-check every module's status and continue from the first one not saved.
+Logout (any mode, user decision 16 Dec 2026): beep 6 times at once, tell the user, wait for re-login, reopen the tender from Tenders Under Creation (edit icon → Skip Copy), re-check every module's status and continue from the first one not saved.
 
 ### Selectors – NOT YET KNOWN
 No portal selectors exist. Before writing step code, add a **Portal Recorder** mode: the user logs in and clicks through one tender normally; for each page the app saves URL path, title, and the page's form structure (labels, input names/ids, select options, buttons) to `Recordings\<date>\page-NN.json` – **never** values typed into fields and never password fields. The developer builds a `portal-map.json` (page → field label → selector → expected label text) from these recordings. At run time every field is found by its label text and the selector must agree; if not, stop (rule 3.7). This also detects portal layout changes.
