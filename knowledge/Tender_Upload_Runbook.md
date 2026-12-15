@@ -45,11 +45,11 @@ Everything else comes from the two files and the standard values below. Ask only
      - Supporting Document Required = **Yes for all six forms**, description "as per tender doc".
    - **Commercial Stage Form – NEVER SKIP:** G.O.Ms.No.680 Applicable = No; Maximum allowed Tender Percentage = Equal To ECV → Save.
 10. Estimate of Building Materials: all 7 "Not Required", remarks NA, upload the BOQ file, tick the certification (user has authorised this) and Save — do not stop here.
-11. Upload Tender Documents (user authorisation point 1). Just before clicking "Attach Documents", play 3 beeps in the portal tab (javascript: AudioContext, square wave 990 Hz, 3 x 0.4 s) and tell the user; the box that opens can only be answered by him. If he is away, do all other steps for every work and leave the uploads for when he returns.
+11. Upload Tender Documents (user authorisation point 1). Just before clicking "Attach Documents", play 3 beeps in the portal tab (javascript: AudioContext, square wave 990 Hz, 3 x 0.4 s) and tell the user; the box that opens can only be answered by him. For a batch of tenders this step is NOT done by Claude – see step 15 (batch mode).
 12. Tender Consolidation View → check.
 13. Dashboard: no red mandatory module, SOR green and ECV not 0 (if the Sub Work or BOQ was wiped, re-create it and re-upload) → Save and Continue. This opens the Approve Tender page.
 14. **Do NOT approve or publish.** Click the footer "Dashboard" so the tender stays in Tenders Under Creation on the SE's ID. The user (or his senior officers) decides when to publish; publishing is always done by the user. If publishing happens after the bid start date, update the dates first.
-15. Many works in one notice: check all documents first and send one summary table; then create each tender in turn, returning to the Dashboard after each; finish with a list of Tender ID / NIT / name of work / ECV. If the user is away, do everything except the document uploads, then beep and do the uploads together when he is back (about 15–20 min portal time per tender).
+15. Many works in one notice (BATCH MODE, user decision 16 Dec 2026): check all documents first and send one summary table; then create every tender in turn, leaving each one in Tenders Under Creation with all modules filled (no document upload, no approval). Finish with a list of Tender ID / NIT / name of work / ECV. Then the user uploads each tender's document and gives approval himself, one tender at a time from Tenders Under Creation. Batch mode is used ONLY when there is a batch of tenders; a single tender follows steps 11–14 in full.
 
 The user types every password or DSC PIN; Claude never does.
 

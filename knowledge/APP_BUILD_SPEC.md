@@ -57,7 +57,7 @@ Left column: steps with status ticks – 1 Files, 2 Review, 3 Check, 4 Portal, 5
 
 Also: History (all tenders, status, open folder); Settings (office values from rules.json shown read-only with an "Edit rules file" button, tender folder location, backup/restore); Knowledge (opens this `knowledge` folder).
 
-Multi-work notices: the Files screen accepts several document+BOQ pairs; checks run for all first (one summary table); portal steps run one tender after another, returning to the Dashboard each time; document-attach steps can be queued until the user is back.
+Multi-work notices (BATCH MODE, user decision 16 Dec 2026): the Files screen accepts several document+BOQ pairs; checks run for all first (one summary table); then the portal steps run one tender after another, filling every module EXCEPT Upload Tender Documents, with no Save and Continue / approval, returning to the footer Dashboard each time. Every tender is left in Tenders Under Creation; the Done screen lists Tender ID / NIT / name of work / ECV with "document upload and approval – by you". The user then uploads each document and approves each tender himself. Batch mode applies ONLY to a batch; a single tender includes the document upload (with beeps) and stops before approval.
 
 ## 6. Portal automation – steps the app performs
 Exact order and values: `Tender_Upload_Runbook.md` section 3 and 4. Summary:
@@ -73,9 +73,9 @@ Exact order and values: `Tender_Upload_Runbook.md` section 3 and 4. Summary:
 8. Geographical Particulars (state, district, mandal, assembly, parliament Others "Malkajgiri").
 9. Configure Stages: schema by G.O.; stage times +2/+4 min; each PQ form saved on its own (G.O.66: 4 forms; G.O.94: 7 forms including Work Done as a Prime Contractor with Select Prime, Eligibility Criteria with both G.O. rows and classes); Commercial Stage form (G.O.680 = No, Equal To ECV). Then verify every PQ form shows "Yes".
 10. Estimate of Building Materials: 7 × Not Required, NA, upload the BOQ .xls copy, tick certificate, Save.
-11. Upload Tender Documents: beep 3 times, then Attach Documents; wait for the user if a box opens; verify the document is listed.
+11. Upload Tender Documents (single tender only – skipped in batch mode): beep 3 times, then Attach Documents; wait for the user if a box opens; verify the document is listed.
 12. Consolidation View: check.
-13. Dashboard: all mandatory modules green, ECV ≠ 0 → Save and Continue.
+13. Dashboard: all mandatory modules green, ECV ≠ 0 → Save and Continue (single tender only; in batch mode only Upload Tender Documents is left pending and Save and Continue is not clicked).
 14. Footer Dashboard. Stop. Report Tender ID.
 
 Recovery: on logout, tell the user, wait for re-login, reopen the tender from Tenders Under Creation (edit icon → Skip Copy), re-check every module's status and continue from the first one not saved.
