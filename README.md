@@ -12,15 +12,15 @@ on the user's PC: no AI, no cloud service, no subscription.
 | Office rules (class tables, EMD, formulas, sub work, mandal, portal-safe text) – `Rules/rules.json` | Written, unit tests written |
 | BOQ reader (.xlsx/.xls, portal 8-column layout) | Written |
 | BOQ upload copy (.xls, values only, characters cleaned) | Written |
-| Tender document reader (.docx, Uppal Zone template) | Written, checked by hand on NIT 27-189/190/191 |
-| Minimum-quantity proposal (G.O.94) | Written |
-| Document Check | Written |
+| Tender document reader (.docx, Uppal Zone template) | Written; automatic tests pass on NIT 27-189/190/191 |
+| Minimum-quantity proposal (G.O.94) | Written; matches all three sample documents |
+| Document Check | Written; no mismatch on the three samples |
 | .doc → .docx through Microsoft Word | Not started |
 | Desktop screens (WPF) | Not started |
 | Portal automation (Playwright + Edge) | Not started – needs portal page structure from the user's PC |
 | Installer | Not started |
 
-Nothing has been compiled or run yet; the first build runs on GitHub's Windows machine.
+Builds and tests run on GitHub's Windows machine at every push (40 tests passing, 15 Dec 2026). G.O.66 samples still needed.
 
 ## Layout
 
