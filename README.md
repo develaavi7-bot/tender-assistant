@@ -26,7 +26,8 @@ Builds and tests run on GitHub's Windows machine at every push (40 tests passing
 
 - `src/TenderAssistant.Core` – rules, readers, checks (no Windows-only code)
 - `tests/TenderAssistant.Tests` – rule tests and tests on real tenders (`samples/` folder)
-- `knowledge/` – runbook and knowledge-transfer documents carried over from the Claude Project
+- `knowledge/` – build specification, runbook, office rules and knowledge-transfer documents (start with `knowledge/APP_BUILD_SPEC.md`)
+- `AGENTS.md` / `CLAUDE.md` – instructions for any AI working on this repository
 - `.github/workflows/build.yml` – builds and tests on Windows at every push
 
 The rules in `rules.json` come from `knowledge/Tender_Upload_Runbook.md`. When a rule changes,
