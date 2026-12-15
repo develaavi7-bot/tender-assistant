@@ -73,8 +73,8 @@ public sealed class TenderRules
     {
         var s = text;
         // Measurements: 7'1'' -> 7 ft 1 inch ; 4" x 4" -> 4 inch x 4 inch
-        s = Regex.Replace(s, @"(\d)\s*(?:''|""|“|”|″)", "$1 inch");
-        s = Regex.Replace(s, @"(\d)\s*(?:'|‘|’|′)", "$1 ft ");
+        s = Regex.Replace(s, @"(\d)(?:''|""|“|”|″)", "$1 inch");
+        s = Regex.Replace(s, @"(\d)(?:'|‘|’|′)", "$1 ft ");
         // Any other quote mark is removed (e.g. ‘D’ quality -> D quality)
         s = Regex.Replace(s, @"['""‘’“”′″]", "");
         foreach (var rep in _r.PortalTextReplacements) s = s.Replace(rep.Find, rep.Replace);
