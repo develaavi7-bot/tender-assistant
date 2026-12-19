@@ -248,7 +248,7 @@ public static partial class TenderDocReader
     [GeneratedRegex(@"NIT\.?\s*No\.?\s*(?<nit>\d+\s*/\s*\S+?)\s+(?:Date|Dt)[\.:]?\s*(?<date>\d{1,2}[\.\-/]\d{1,2}[\.\-/]\d{4})", RegexOptions.IgnoreCase)]
     private static partial Regex NitRegex();
 
-    [GeneratedRegex(@"(?<circle>[A-Za-z]+)\s+Circle\s*(?:No\.?)?\s*-?\s*\d+", RegexOptions.IgnoreCase)]
+    [GeneratedRegex(@"(?<circle>[A-Za-z]+)[,\s]+Circle\s*(?:No\.?)?\s*-?\s*\d+", RegexOptions.IgnoreCase)]
     private static partial Regex CircleRegex();
 
     [GeneratedRegex(@"in\s+(?<ward>[A-Za-z\s\.\-]+?ward(?:\s*(?:No\.?)?\s*-?\s*\d+)?)", RegexOptions.IgnoreCase)]
