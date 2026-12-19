@@ -19,7 +19,19 @@ public static class DocumentCheck
         list.Add(Money("ECV (BOQ total)", ecv, doc.Ecv, 1m));
 
         // EMD: 1% of ECV; the document may drop the paise, so Re.1 tolerance
-        list.Add(Money("EMD (1% of ECV)", rules.Emd(ecv), doc.Emd, 1m));
+        bool emdShouldBeExempt = doc.NameOfWork != null && rules.EmdExempted(doc.NameOfWork, ecv);
+        if (doc.EmdExemptedInDocument || emdShouldBeExempt)
+        {
+            if (doc.EmdExemptedInDocument && emdShouldBeExempt)
+                list.Add(new CheckResult("EMD", "exempted (reserved work)", "exempted", CheckStatus.Match));
+            else if (doc.EmdExemptedInDocument)
+                list.Add(new CheckResult("EMD", "1% of ECV (not a reserved work up to Rs.1 Crore)", "exempted", CheckStatus.Mismatch,
+                    "The document exempts EMD but the name of work does not say Reserved, or ECV is above Rs.1 Crore."));
+            else
+                list.Add(new CheckResult("EMD", "exempted (reserved work)", doc.Emd is null ? "not found" : Rupees(doc.Emd.Value), CheckStatus.Mismatch,
+                    "Reserved work up to Rs.1 Crore: EMD should be exempted in the document."));
+        }
+        else list.Add(Money("EMD (1% of ECV)", rules.Emd(ecv), doc.Emd, 1m));
 
         if (doc.PeriodMonths is int period && period > 0)
         {

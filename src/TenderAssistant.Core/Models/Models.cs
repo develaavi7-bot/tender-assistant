@@ -50,6 +50,8 @@ public sealed class TenderDocData
     public DateTime? TsDate { get; set; }
     public decimal? Ecv { get; set; }
     public decimal? Emd { get; set; }
+    /// <summary>The NIT says EMD is exempted (reserved works).</summary>
+    public bool EmdExemptedInDocument { get; set; }
     public int? PeriodMonths { get; set; }
     public decimal? SimilarWorksAmount { get; set; }
     public decimal? SolvencyAmount { get; set; }

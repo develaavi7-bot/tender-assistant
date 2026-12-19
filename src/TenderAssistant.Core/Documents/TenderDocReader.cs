@@ -75,12 +75,22 @@ public static partial class TenderDocReader
 
         // Particulars table
         d.Ecv = Money(Value(rows, @"^estimate(d)? contract value"));
-        d.Emd = Money(Value(rows, @"^emd$"));
+        // G.O.94 documents have a particulars table ("EMD"); G.O.66 documents only have the NIT row "EMD to be paid ..."
+        var emdText = Value(rows, @"^emd$") ?? Value(rows, @"^emd to be paid");
+        if (emdText != null && Regex.IsMatch(emdText, @"exempt", RegexOptions.IgnoreCase)) d.EmdExemptedInDocument = true;
+        else d.Emd = Money(emdText);
         var period = Value(rows, @"^period of completion");
         if (period != null && Regex.Match(period, @"(\d+)\s*month", RegexOptions.IgnoreCase) is { Success: true } pm)
             d.PeriodMonths = int.Parse(pm.Groups[1].Value);
         d.SolvencyAmount = Money(Value(rows, @"^solvency"));
         d.BidCapacityAmount = Money(Value(rows, @"^bid capacity"));
+
+        // G.O.66 documents have no particulars table: take the amounts from the text and the checklist
+        var allText = paragraphs.Concat(rows.Select(r => string.Join(" ", r))).ToList();
+        if (d.SolvencyAmount is null)
+            d.SolvencyAmount = FirstAmount(allText, @"solvency certificates?[^.]{0,40}?not less than\s*Rs\.?\s*`?\s*(?<amt>[\d,\.]+\s*(?:lakhs?|crores?)?)");
+        if (d.BidCapacityAmount is null)
+            d.BidCapacityAmount = FirstAmount(allText, @"bid capacity[^.]{0,60}?(?:greater|more) than\s*Rs\.?\s*`?\s*(?<amt>[\d,\.]+\s*(?:lakhs?|crores?)?)");
 
         var similarLabel = rows.FirstOrDefault(r => Label(r) is { } l && Regex.IsMatch(l, @"^similar nature of work", RegexOptions.IgnoreCase));
         d.HasSimilarWorksCondition = similarLabel != null;
@@ -101,13 +111,23 @@ public static partial class TenderDocReader
         // Report what is missing
         void Need(object? v, string what) { if (v is null) d.Warnings.Add($"{what} was not found in the tender document."); }
         Need(d.Nit, "NIT number"); Need(d.NitDate, "NIT date"); Need(d.NameOfWork, "Name of work");
-        Need(d.Ecv, "Estimate Contract Value"); Need(d.Emd, "EMD amount"); Need(d.PeriodMonths, "Period of completion");
+        Need(d.Ecv, "Estimate Contract Value"); if (!d.EmdExemptedInDocument) Need(d.Emd, "EMD amount"); Need(d.PeriodMonths, "Period of completion");
         Need(d.SolvencyAmount, "Solvency amount"); Need(d.BidCapacityAmount, "Bid capacity amount");
         Need(d.TsNumber, "Technical Sanction number"); Need(d.TsDate, "Technical Sanction date");
         Need(d.AsAmount, "Administrative Sanction amount"); Need(d.AsDate, "Administrative Sanction date");
         Need(d.AsAuthority, "Administrative Sanction authority"); Need(d.Circle, "Circle (in the name of work)");
         if (d.Checklist.Count == 0) d.Warnings.Add("The checklist (Annexure-I, vendor documents) was not found.");
         return d;
+    }
+
+    private static decimal? FirstAmount(IEnumerable<string> texts, string pattern)
+    {
+        foreach (var t in texts)
+        {
+            var m = Regex.Match(t, pattern, RegexOptions.IgnoreCase);
+            if (m.Success && Money("Rs." + m.Groups["amt"].Value.Trim().TrimEnd('.')) is { } v) return v;
+        }
+        return null;
     }
 
     private static void ReadMinQuantities(List<List<string>> rows, TenderDocData d)
