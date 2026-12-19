@@ -41,3 +41,11 @@ A back-tick ` appears before many amounts and dates (Rupee-font remnant); the re
 - The prefabricated container room (₹17 L, 29% of ECV) is a single item above 10%, not mild steel.
 - The concrete group takes only Cum rows and Sqm slab rows of RCC/VRCC/RMC/design-mix/ready-mix concrete at or above the grade named, never PCC lean mixes.
 - The app proposes; the user ticks/unticks on the review screen.
+
+## G.O.66 samples added 19 Dec 2026 (22-161 and 23-171)
+
+- Both are G.O.66 works (note "put to tender as per G.O.MS.No.66"). BOQ layout is the same 8 columns; 23-171 has a second sheet "SCHEDULE" (only the first sheet is read, shown as an Info line).
+- G.O.66 documents have NO particulars table. EMD comes from the NIT row "EMD to be paid ..."; solvency and bid capacity come from the text/checklist ("Solvency certificate ... not less than Rs. X Lakhs", "Bid Capacity ... greater than Rs. X Lakhs"). No similar-works and no minimum-quantity condition.
+- 22-161: link road, ECV 15,792,281, 3 months, EMD 157,923, solvency 157.92 L (= ECV x 3 / 3), bid capacity = ECV. 11 items.
+- 23-171: underground drainage, reserved work, ECV 7,885,501, 4 months, EMD EXEMPTED, solvency 59.14 L, bid capacity 78.86 L. 15 items. Circle is written "Boduppal, Circle 10" (comma).
+- The Document Check now passes for both (build green, 19 Dec 2026).
